@@ -54,8 +54,8 @@ export default function Hero() {
               className="mb-6 inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-2 text-sm text-zinc-700 shadow-sm"
             >
               <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-black opacity-40" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-black" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
               </span>
               Open to 2026 opportunities · {profile.location}
             </motion.div>
@@ -144,9 +144,9 @@ export default function Hero() {
             <div className="animate-float">
               <div className="overflow-hidden rounded-3xl border border-black/10 bg-white shadow-2xl shadow-zinc-200">
                 <div className="flex items-center gap-2 border-b border-black/10 bg-zinc-50 px-5 py-3.5">
-                  <span className="h-3 w-3 rounded-full bg-zinc-300" />
-                  <span className="h-3 w-3 rounded-full bg-zinc-400" />
-                  <span className="h-3 w-3 rounded-full bg-black" />
+                  <span className="h-3 w-3 rounded-full bg-rose-500" />
+                  <span className="h-3 w-3 rounded-full bg-amber-400" />
+                  <span className="h-3 w-3 rounded-full bg-emerald-400" />
                   <span className="ml-3 font-mono text-xs text-zinc-500">developer.ts</span>
                 </div>
                 <pre className="overflow-x-auto bg-white p-6 font-mono text-[13px] leading-7 text-zinc-800">
