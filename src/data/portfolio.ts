@@ -4,12 +4,12 @@ export const profile = {
   role: "B.Tech CSE '26 · Full-Stack Developer",
   tagline: "Final-year Computer Science undergrad building fast, accessible web apps — from distributed backends to pixel-perfect frontends.",
   location: "Nanded, India",
-  email: "dhananjay.wagh.dev@gmail.com",
+  email: "idhananajaywagh@gmail.com",
   resumeUrl: "#",
   socials: {
-    github: "https://github.com",
-    linkedin: "https://linkedin.com",
-    twitter: "https://x.com",
+    github: "https://github.com/dhananjay-wagh",
+    linkedin: "https://www.linkedin.com/in/dhananjay--wagh",
+    twitter: "https://x.com/dhananjay_404",
     leetcode: "https://leetcode.com",
   },
 };
