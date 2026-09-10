@@ -3,7 +3,7 @@ export const profile = {
   firstName: "Dhananjay",
   role: "B.Tech CSE '26 · Full-Stack Developer",
   tagline: "Final-year Computer Science undergrad building fast, accessible web apps — from distributed backends to pixel-perfect frontends.",
-  location: "Bengaluru, India",
+  location: "Nanded, India",
   email: "dhananjay.wagh.dev@gmail.com",
   resumeUrl: "#",
   socials: {

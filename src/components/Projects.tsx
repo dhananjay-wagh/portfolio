@@ -15,7 +15,7 @@ const icons: Record<string, typeof Code2> = {
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative mx-auto max-w-6xl bg-white px-5 py-24 sm:px-8">
+    <section id="projects" className="relative mx-auto max-w-6xl px-5 py-24 sm:px-8">
       <SectionHeading
         eyebrow="Featured work"
         title="Projects that shipped"

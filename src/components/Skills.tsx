@@ -15,7 +15,7 @@ export default function Skills() {
   const marquee = [...skills.frontend, ...skills.languages, ...skills.backend];
 
   return (
-    <section id="skills" className="relative bg-zinc-50 py-24">
+    <section id="skills" className="relative py-24">
       {/* marquee */}
       <div className="marquee-mask mb-14 overflow-hidden border-y border-black/10 bg-white py-4">
         <div className="flex w-max animate-marquee gap-4">

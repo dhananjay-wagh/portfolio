@@ -3,7 +3,7 @@ import { profile } from "@/data/portfolio";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-black/10 bg-white py-10">
+    <footer className="border-t border-black/10 py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-5 sm:flex-row sm:px-8">
         <p className="font-mono text-sm text-zinc-500">
           <span className="font-bold text-black">&lt;{profile.firstName.toLowerCase()} /&gt;</span>

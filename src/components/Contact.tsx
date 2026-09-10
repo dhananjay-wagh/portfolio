@@ -11,7 +11,7 @@ export default function Contact() {
   const [sent, setSent] = useState(false);
 
   return (
-    <section id="contact" className="relative mx-auto max-w-6xl bg-white px-5 py-24 sm:px-8">
+    <section id="contact" className="relative mx-auto max-w-6xl px-5 py-24 sm:px-8">
       <SectionHeading
         eyebrow="Contact"
         title="Let's build something great"

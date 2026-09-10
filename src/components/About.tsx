@@ -7,7 +7,7 @@ import { education, achievements } from "@/data/portfolio";
 
 export default function About() {
   return (
-    <section id="about" className="relative mx-auto max-w-6xl bg-white px-5 py-24 sm:px-8">
+    <section id="about" className="relative mx-auto max-w-6xl px-5 py-24 sm:px-8">
       <SectionHeading
         eyebrow="About me"
         title="Final-year engineer, full-time builder"

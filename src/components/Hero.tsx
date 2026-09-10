@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowDown, Mail, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon, XIcon } from "./BrandIcons";
 import { profile, typingRoles } from "@/data/portfolio";
@@ -32,19 +32,12 @@ function useTypewriter(words: string[]) {
 
 export default function Hero() {
   const typed = useTypewriter(typingRoles);
-  const { scrollY } = useScroll();
-  const yBg = useTransform(scrollY, [0, 600], [0, 120]);
-  const opacity = useTransform(scrollY, [0, 500], [1, 0]);
 
   return (
-    <section id="top" className="relative flex min-h-screen items-center overflow-hidden bg-white pt-24 pb-16">
-      {/* backdrop */}
-      <motion.div style={{ y: yBg }} className="absolute inset-0 grid-bg" />
-      <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-zinc-200/70 blur-[120px] animate-blob" />
-      <div className="absolute top-1/3 -right-32 h-96 w-96 rounded-full bg-zinc-300/50 blur-[120px] animate-blob" style={{ animationDelay: "-6s" }} />
-      <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-zinc-100 blur-[110px]" />
-
-      <motion.div style={{ opacity }} className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
+    <section id="top" className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16">
+      {/* Grid confined to the hero — fades smoothly to transparent by the bottom edge */}
+      <div aria-hidden className="hero-grid absolute inset-0" />
+      <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
             <motion.div
@@ -170,7 +163,7 @@ export default function Hero() {
             </div>
           </motion.div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
