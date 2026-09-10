@@ -4,8 +4,11 @@ export const profile = {
   role: "B.Tech CSE '26 · Full-Stack Developer",
   tagline: "Final-year Computer Science undergrad building fast, accessible web apps — from distributed backends to pixel-perfect frontends.",
   location: "Nanded, India",
-  email: "idhananajaywagh@gmail.com",
+  email: "idhananjaywagh@gmail.com",
   resumeUrl: "#",
+  // Paste your Formspree form ID here (formspree.io → New Form → copy the ID
+  // from the endpoint https://formspree.io/f/YOUR_ID)
+  formspreeFormId: "xkjnyzro",
   socials: {
     github: "https://github.com/dhananjay-wagh",
     linkedin: "https://www.linkedin.com/in/dhananjay--wagh",

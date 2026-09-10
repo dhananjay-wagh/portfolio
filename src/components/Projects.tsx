@@ -31,7 +31,6 @@ export default function Projects() {
                 transition={{ type: "spring", stiffness: 300, damping: 22 }}
                 className="group relative h-full overflow-hidden rounded-3xl border border-black/10 bg-white shadow-sm transition hover:border-black hover:shadow-xl"
               >
-                <div className={`h-1.5 w-full bg-gradient-to-r ${p.gradient}`} />
                 <div className="p-7">
                   <div className="mb-5 flex items-start justify-between">
                     <div className="rounded-2xl bg-black p-3 text-white shadow-lg">
