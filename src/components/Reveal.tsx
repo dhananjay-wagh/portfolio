@@ -38,12 +38,12 @@ export function SectionHeading({
 }) {
   return (
     <Reveal className="mb-12 text-center sm:text-left">
-      <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-800">
-        <span className="h-1.5 w-1.5 rounded-full bg-black" />
+      <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-800 dark:border-white/15 dark:bg-zinc-900 dark:text-zinc-200">
+        <span className="h-1.5 w-1.5 rounded-full bg-black dark:bg-white" />
         {eyebrow}
       </p>
-      <h2 className="text-3xl font-bold tracking-tight text-black sm:text-4xl">{title}</h2>
-      {sub && <p className="mt-3 max-w-2xl text-zinc-600 sm:text-lg">{sub}</p>}
+      <h2 className="text-3xl font-bold tracking-tight text-black sm:text-4xl dark:text-white">{title}</h2>
+      {sub && <p className="mt-3 max-w-2xl text-zinc-600 sm:text-lg dark:text-zinc-400">{sub}</p>}
     </Reveal>
   );
 }

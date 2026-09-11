@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen text-zinc-950">
+    <div className="relative min-h-screen text-zinc-950 dark:text-zinc-50">
       <Navbar />
       <main>
         <Hero />

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X, Download } from "lucide-react";
 import { profile } from "@/data/portfolio";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { label: "About", href: "#about" },
@@ -36,11 +37,11 @@ export default function Navbar() {
         <div
           className={`pointer-events-none absolute inset-0 border-b transition-all duration-300 ${
             scrolled
-              ? "bg-white/85 backdrop-blur-xl border-black/10"
+              ? "bg-white/85 backdrop-blur-xl border-black/10 dark:bg-zinc-950/80 dark:border-white/10"
               : "bg-transparent border-transparent"
           }`}
         />
-        <a href="#top" className="relative font-mono text-lg font-bold tracking-tight text-black">
+        <a href="#top" className="relative font-mono text-lg font-bold tracking-tight text-black dark:text-white">
           &lt;{profile.firstName.toLowerCase()} /&gt;
         </a>
 
@@ -49,40 +50,44 @@ export default function Navbar() {
             <a
               key={l.href}
               href={l.href}
-              className="rounded-full px-4 py-2 text-sm text-zinc-600 transition hover:bg-black/5 hover:text-black"
+              className="rounded-full px-4 py-2 text-sm text-zinc-600 transition hover:bg-black/5 hover:text-black dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white"
             >
               {l.label}
             </a>
           ))}
+          <ThemeToggle />
           <a
             href={profile.resumeUrl}
-            className="ml-2 inline-flex items-center gap-2 rounded-full bg-black px-4 py-2 text-sm font-semibold text-white transition hover:scale-105 hover:bg-zinc-800"
+            className="ml-2 inline-flex items-center gap-2 rounded-full bg-black px-4 py-2 text-sm font-semibold text-white transition hover:scale-105 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
           >
             <Download size={15} /> Resume
           </a>
         </div>
 
-        <button
-          onClick={() => setOpen(!open)}
-          className="relative rounded-full border border-black/15 bg-white p-2.5 text-black md:hidden"
-          aria-label="Toggle menu"
-        >
-          {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
+        <div className="relative flex items-center gap-1 md:hidden">
+          <ThemeToggle />
+          <button
+            onClick={() => setOpen(!open)}
+            className="relative rounded-full border border-black/15 bg-white p-2.5 text-black dark:border-white/15 dark:bg-zinc-900 dark:text-white"
+            aria-label="Toggle menu"
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </nav>
 
       {open && (
         <motion.div
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mx-4 rounded-2xl border border-black/10 bg-white p-3 shadow-xl md:hidden"
+          className="mx-4 rounded-2xl border border-black/10 bg-white p-3 shadow-xl dark:border-white/10 dark:bg-zinc-900 md:hidden"
         >
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="block rounded-xl px-4 py-3 text-sm text-zinc-700 hover:bg-black/5 hover:text-black"
+              className="block rounded-xl px-4 py-3 text-sm text-zinc-700 hover:bg-black/5 hover:text-black dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
             >
               {l.label}
             </a>

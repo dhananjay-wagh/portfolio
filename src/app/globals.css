@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -19,9 +21,19 @@ body {
   overflow-x: hidden;
 }
 
+.dark body {
+  background: #09090b;
+  color: #fafafa;
+}
+
 ::selection {
   background: #09090b;
   color: #ffffff;
+}
+
+.dark ::selection {
+  background: #fafafa;
+  color: #09090b;
 }
 
 ::-webkit-scrollbar {
@@ -30,13 +42,27 @@ body {
 ::-webkit-scrollbar-track {
   background: #f4f4f5;
 }
+.dark ::-webkit-scrollbar-track {
+  background: #09090b;
+}
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(#09090b, #52525b);
+  border-radius: 99px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(#52525b, #27272a);
   border-radius: 99px;
 }
 
 .text-gradient {
   background: linear-gradient(100deg, #09090b, #52525b 60%, #09090b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .text-gradient {
+  background: linear-gradient(100deg, #fafafa, #a1a1aa 60%, #fafafa);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -48,6 +74,12 @@ body {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
+.dark .glass {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
 .hero-grid {
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.055) 1px, transparent 1px),
@@ -55,6 +87,12 @@ body {
   background-size: 56px 56px;
   mask-image: linear-gradient(to bottom, black 55%, transparent 98%);
   -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 98%);
+}
+
+.dark .hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
 }
 
 .marquee-mask {
