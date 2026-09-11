@@ -9,29 +9,30 @@ import { profile } from "@/data/portfolio";
 
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
-  const [sendError, setSendError] = useState<null | "offline" | "blocked">(null);
+  const [sendError, setSendError] = useState<null | "offline" | "failed">(null);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status === "sending") return;
+    // Capture synchronously: React nullifies event.currentTarget after the
+    // handler yields at an await, so reading it later throws.
+    const form = e.currentTarget;
     setStatus("sending");
     setSendError(null);
     try {
-      const res = await fetch(`https://formspree.io/f/${profile.formspreeFormId}`, {
+      // Same-origin POST — immune to ad-blockers / tracking protection that
+      // block cross-origin calls to formspree.io in the browser.
+      const res = await fetch("/api/contact", {
         method: "POST",
-        body: new FormData(e.currentTarget),
-        headers: { Accept: "application/json" },
+        body: new FormData(form),
       });
-      if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
-      e.currentTarget.reset();
+      if (!res.ok) throw new Error(`Contact API responded ${res.status}`);
+      form.reset();
       setStatus("sent");
       setTimeout(() => setStatus("idle"), 6000);
     } catch {
-      // The request never reached Formspree from this browser. Most common
-      // cause is an ad-blocker / Brave Shields / strict tracking protection
-      // blocking formspree.io — the endpoint itself is healthy.
       setStatus("idle");
-      setSendError(typeof navigator !== "undefined" && !navigator.onLine ? "offline" : "blocked");
+      setSendError(typeof navigator !== "undefined" && !navigator.onLine ? "offline" : "failed");
     }
   }
 
@@ -131,11 +132,10 @@ export default function Contact() {
                 <TriangleAlert size={15} /> You appear to be offline — reconnect and try again.
               </p>
             )}
-            {sendError === "blocked" && (
+            {sendError === "failed" && (
               <p className="mt-3 text-center text-sm leading-relaxed text-red-600 dark:text-red-400">
                 <TriangleAlert size={15} className="mr-1.5 inline" />
-                Your browser or ad-blocker stopped the submission. Try disabling it for this
-                site, or{" "}
+                Couldn&apos;t send — please try again or{" "}
                 <a href={`mailto:${profile.email}`} className="font-semibold underline">
                   email me directly
                 </a>

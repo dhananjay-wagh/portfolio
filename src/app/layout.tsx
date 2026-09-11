@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dhananjay Wagh — Full-Stack Developer | B.Tech CSE '26",
+  title: "Dhananjay Wagh — Full-Stack Developer | B.Tech CSE '27",
   description:
     "Portfolio of Dhananjay Wagh, final-year B.Tech Computer Science student building full-stack apps with Next.js, TypeScript and cloud.",
 };

@@ -1,7 +1,7 @@
 export const profile = {
   name: "Dhananjay Wagh",
   firstName: "Dhananjay",
-  role: "B.Tech CSE '26 · Full-Stack Developer",
+  role: "B.Tech CSE '27 · Full-Stack Developer",
   tagline: "Final-year Computer Science undergrad building fast, accessible web apps — from distributed backends to pixel-perfect frontends.",
   location: "Nanded, India",
   email: "idhananjaywagh@gmail.com",
@@ -26,7 +26,7 @@ export const typingRoles = [
 ];
 
 export const stats = [
-  { value: "8.7", label: "CGPA" },
+  { value: "7", label: "CGPA" },
   { value: "15+", label: "Projects" },
   { value: "500+", label: "DSA Problems" },
   { value: "3", label: "Internships" },
@@ -35,18 +35,18 @@ export const stats = [
 export const skills = {
   languages: ["TypeScript", "JavaScript", "Python", "Java", "C++", "SQL"],
   frontend: ["Next.js", "React", "Tailwind CSS", "Framer Motion", "Redux", "Shadcn UI"],
-  backend: ["Node.js", "Express", "PostgreSQL", "MongoDB", "Redis", "Prisma"],
+  backend: ["Node.js", "Express", "FastAPI", "Django", "PostgreSQL", "MongoDB", "Redis", "Prisma"],
   tools: ["Docker", "AWS", "Git & GitHub", "Vercel", "Postman", "Linux"],
 };
 
 export const projects = [
   {
-    title: "DevCollab — Realtime Code Workspace",
+    title: "AI PR Reviewer — Automated Code Review",
     description:
-      "Collaborative code editor with live cursors, video chat and Docker-based code execution. Supports 50+ concurrent rooms with <100ms sync latency.",
-    tags: ["Next.js", "Socket.io", "Redis", "Docker", "PostgreSQL"],
-    github: "https://github.com",
-    demo: "#",
+      "FastAPI webhook service that reviews PR diffs with Groq (llama-3.3-70b), posts inline comments, verifies webhook signatures and auto-labels PRs approved / needs-changes. Includes pytest coverage.",
+    tags: ["Python", "FastAPI", "Groq", "GitHub API", "Render"],
+    github: "https://github.com/dhananjay-wagh/ai-pr-reviewer",
+    demo: "https://ai-pr-reviewer-18ai.onrender.com/",
     gradient: "from-black to-zinc-700",
     icon: "code",
   },
@@ -116,9 +116,9 @@ export const experience = [
 
 export const education = {
   degree: "B.Tech, Computer Science & Engineering",
-  college: "Visvesvaraya Technological University",
-  period: "2022 — 2026",
-  cgpa: "8.7 / 10",
+  college: "Matoshri Pratishthan Group of Institutions, Nanded",
+  period: "2023 — 2027",
+  cgpa: "7 / 10",
   coursework: ["DSA", "OS", "DBMS", "CN", "ML", "System Design"],
 };
 
