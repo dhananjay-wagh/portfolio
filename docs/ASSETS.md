@@ -1,0 +1,5 @@
+# Original landscape asset
+
+Created with the built-in ImageGen tool on 11 December 2026; exported to WebP for the site. Final asset: `public/valley.webp`. Original generation remains in the local ImageGen output directory. The reference site’s images and source were not copied.
+
+Prompt: Use case: stylized-concept. Asset type: panoramic landscape banner for a dark personal developer portfolio. Create an original exquisitely painted cinematic anime background of a tranquil emerald mountain valley with cascading waterfalls, distant misty blue mountains, ancient dark green pine and cedar trees framing the sides, small warm glowing cabin far in the distance, reflective stream crossing foreground. Painterly hand-painted environmental concept art, finely textured foliage and stone, atmospheric depth, serene exploratory mood. Muted forest green, teal shadows and softly luminous sage mist. Wide landscape composition with horizon in upper third, no people, no text, no logos, no watermark. Image intended to be cropped into a wide 3:1 banner.

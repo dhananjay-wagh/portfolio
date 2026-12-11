@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal portfolio
 
-## Getting Started
+A compact, editorial portfolio inspired by [Samiran De’s portfolio](https://sam.larp.af/), with an original landscape illustration, original interface studies, dark/light themes, project filtering, accessible dialogs, and an optional musical toolkit.
 
-First, run the development server:
+The current version deliberately uses placeholders requested by the owner. Project previews are illustrative concepts. It contains no invented testimonials, usage statistics, or contribution history.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Develop and preview
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Requires Node.js 22 or newer. Run `npm ci`, then `npm run dev`. For a production preview, run `npm run build`, then `npm run preview` and open http://127.0.0.1:4173. The static output is generated in `out/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Personalize
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit `src/data/site.ts` for the name, role, about text, contact/social links, project descriptions, and toolkit. Blank contact details show an honest coming-soon dialog. Add an email to enable mailto and copy-email actions. Replace the concept previews in `src/components/Portfolio.tsx` with your real screenshots when ready. Metadata lives in `src/app/layout.tsx`; indexing is deliberately disabled while content is provisional.
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `src/components/Portfolio.tsx`: portfolio and browser interactions
+- `src/components/BrandIcons.tsx`: shared social icons
+- `src/data/site.ts`: editable placeholder content
+- `src/app/portfolio.css`: responsive styles and theme tokens
+- `public/valley.webp`: optimized original banner
+- `scripts/preview.mjs`: local static preview server
+- `.openai/hosting.json`: private Sites deployment identity
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Validation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Run `npm run check` and `npm run build`. CI performs both. Browser QA covers project/toolkit filters, dialogs and Escape, navigation, persistent themes, sound opt-in, and mobile overflow. The old contact relay was removed because this version is statically hosted and has no final contact details.
 
-## Deploy on Vercel
+## Git workflow
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Preserve the existing main history. Work on `codex/` branches, group changes into meaningful commits, and open draft pull requests. Use actual commit timestamps. Never force-push main or manufacture activity. Keep generated outputs, dependency folders, and credentials out of Git.
