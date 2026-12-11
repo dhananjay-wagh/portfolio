@@ -17,3 +17,8 @@
 The contact email and social destinations are intentionally blank. Sending mail and copying an email require final owner-provided details and were not exercised. The GitHub Actions workflow is configured; its hosted result is separate from these local checks.
 
 Build environment note: the original Turbopack/PostCSS path failed launching a compiler worker on this Windows host. The project now uses webpack with plain CSS and no unused Tailwind pipeline. The final export required the approved execution context because the sandbox blocked a generated directory.
+
+## Theme animation follow-up
+
+Added a 560 ms circular reveal from the theme button with a rotating sun/moon icon. Verified the reveal visually on desktop and a 390 by 844 mobile viewport, keyboard activation, persistence after reload, cleanup of temporary transition styles, and an empty browser error/warning log. TypeScript and the production export pass. Reduced-motion and unsupported-browser paths switch immediately by design; the browser's media emulation did not activate, so that preference was not independently exercised.
+

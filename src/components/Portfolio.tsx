@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import { Check, Code2, Copy, ExternalLink, Mail, MapPin, Menu, Moon, Sun, X } from "lucide-react";
 import { GithubIcon, LinkedinIcon, XIcon } from "./BrandIcons";
@@ -25,12 +25,54 @@ export default function Portfolio() {
     const contactDialog = useRef<HTMLDialogElement>(null);
     const audio = useRef<AudioContext | null>(null);
     const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const themeTransitionPending = useRef(false);
     useEffect(() => () => { if (copyTimer.current)
         clearTimeout(copyTimer.current); void audio.current?.close(); }, []);
-    function toggleTheme() { const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = next; try {
-        localStorage.setItem("portfolio-theme", next);
+    async function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
+        // Keep repeated taps from starting overlapping snapshot animations.
+        if (themeTransitionPending.current) return;
+        const root = document.documentElement;
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        const applyTheme = () => {
+            root.dataset.theme = next;
+            try {
+                localStorage.setItem("portfolio-theme", next);
+            } catch { /* Storage is optional. */ }
+        };
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            typeof document.startViewTransition !== "function") {
+            applyTheme();
+            return;
+        }
+
+        // Keyboard activation uses the button centre instead of (0, 0).
+        const bounds = event.currentTarget.getBoundingClientRect();
+        const x = event.detail ? event.clientX : bounds.left + bounds.width / 2;
+        const y = event.detail ? event.clientY : bounds.top + bounds.height / 2;
+        const radius = Math.ceil(Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y),
+        ));
+        root.style.setProperty("--theme-reveal-x", `${x}px`);
+        root.style.setProperty("--theme-reveal-y", `${y}px`);
+        root.style.setProperty("--theme-reveal-radius", `${radius}px`);
+        root.dataset.themeTransition = "active";
+        themeTransitionPending.current = true;
+
+        try {
+            await document.startViewTransition(applyTheme).finished;
+        } catch {
+            // A skipped or unsupported transition must never block the toggle.
+            applyTheme();
+        } finally {
+            delete root.dataset.themeTransition;
+            root.style.removeProperty("--theme-reveal-x");
+            root.style.removeProperty("--theme-reveal-y");
+            root.style.removeProperty("--theme-reveal-radius");
+            themeTransitionPending.current = false;
+        }
     }
-    catch { /* Storage is optional. */ } }
     function playTech(index: number, name: string, note: string) {
         setActiveTech(`${name} · ${note}`);
         if (!soundOn)

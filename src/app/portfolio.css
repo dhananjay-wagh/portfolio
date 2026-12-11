@@ -121,14 +121,51 @@ h1,h2,h3,p {
   width: 1px;
   background: var(--line);
 }
+.theme-toggle {
+  position: relative;
+  overflow: hidden;
+}
+.theme-toggle svg {
+  position: absolute;
+  transition: transform .4s cubic-bezier(.4,0,.2,1), opacity .25s;
+}
+.sun {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
 .moon {
-  display: none;
+  opacity: 0;
+  transform: rotate(-90deg) scale(.3);
 }
 [data-theme="light"] .sun {
-  display: none;
+  opacity: 0;
+  transform: rotate(90deg) scale(.3);
 }
 [data-theme="light"] .moon {
-  display: block;
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+/* Reveal the new page from the toggle without the default cross-fade. */
+:root[data-theme-transition]::view-transition-group(root),
+:root[data-theme-transition]::view-transition-old(root),
+:root[data-theme-transition]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root[data-theme-transition]::view-transition-old(root) {
+  z-index: 1;
+}
+:root[data-theme-transition]::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-reveal .56s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-reveal-x) var(--theme-reveal-y));
+  }
+  to {
+    clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-x) var(--theme-reveal-y));
+  }
 }
 .navigation {
   position: absolute;
@@ -1389,6 +1426,9 @@ h3 button:hover {
   }
 }
 @media(prefers-reduced-motion:reduce) {
+  :root::view-transition-old(root), :root::view-transition-new(root) {
+    animation: none!important;
+  }
   html {
     scroll-behavior: auto;
   }
